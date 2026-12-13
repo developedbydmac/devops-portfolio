@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daquan McDaniel Arcade</title>
+<meta name="description" content="Daquan McDaniel: QA/SDET engineer moving into SRE and DevOps. Raleigh, NC.">
+<style>
+:root{--bg:#f1ece0;--panel:#fffaf0;--ink:#120e1a;--muted:#5d5668;--line:#120e1a;--red:#d93a25;--blue:#2f78b3;--gold:#b5850c;--green:#2c8f55;--screen:#120e1a;--on-screen:#f1ece0;--px:"Courier New","SFMono-Regular",Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#07050b;--panel:#130f1c;--ink:#f1ece0;--muted:#a49cb3;--line:#f1ece0;--red:#ff5a43;--blue:#7bafd4;--gold:#f6c25b;--green:#5fd18c;--screen:#000000;--on-screen:#f1ece0}}
+:root[data-theme="dark"]{--bg:#07050b;--panel:#130f1c;--ink:#f1ece0;--muted:#a49cb3;--line:#f1ece0;--red:#ff5a43;--blue:#7bafd4;--gold:#f6c25b;--green:#5fd18c;--screen:#000000;--on-screen:#f1ece0}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--px);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+@keyframes blink{50%{opacity:0}}
+#rm{position:absolute;opacity:0;pointer-events:none}
+.rbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#f6c25b;color:#120e1a;font-size:13px;letter-spacing:.06em;text-align:center}
+.rbar label{cursor:pointer;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.rbar .b{display:none}
+#rm:checked~.rbar .a{display:none}
+#rm:checked~.rbar .b{display:inline}
+#rm:checked~.rbar{background:#14120f;color:#f3efe7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+#rm:checked~*:not(.rbar):not(.plain){display:none}
+.plain{display:none}
+#rm:checked~.plain{display:block}
+</style>
+</head>
+<body>
+<input type="checkbox" id="rm">
+<div class="rbar"><span class="a">Prefer a plain resume view?</span><label class="a" for="rm">Switch to recruiter mode</label><span class="b">You're in recruiter mode.</span><label class="b" for="rm">Back to the arcade</label></div>
+<header>
+<div style="background:var(--screen);color:var(--on-screen);position:relative;overflow:hidden;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)">
+<div style="max-width:1000px;margin:0 auto;padding:18px 16px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;letter-spacing:.1em">
+<span>1UP <b style="color:#ff5a43">DMAC</b></span><span>HI-SCORE <b style="color:#f6c25b">7 YRS</b></span><span>STATUS <b style="color:#5fd18c">OPEN TO WORK</b></span>
+</div>
+<div style="max-width:1000px;margin:0 auto;padding:56px 16px 64px;text-align:center">
+<p style="margin:0 0 18px;font-size:13px;letter-spacing:.3em;color:#7bafd4">★ DEVELOPEDBYDMAC ★ RALEIGH, NC ★</p>
+<h1 style="margin:0;font-family:var(--px);font-weight:900;font-size:clamp(40px,10vw,104px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;color:#f6c25b;text-shadow:4px 4px 0 #d93a25,8px 8px 0 #2f78b3">DAQUAN<br>MCDANIEL</h1>
+<p style="margin:28px 0 6px;font-size:clamp(15px,2.4vw,19px);letter-spacing:.14em;text-transform:uppercase">QA/SDET → SRE and DevOps</p>
+<p style="margin:0 auto 36px;max-width:580px;opacity:.75;font-size:14px">I make sure software works before the crowd shows up. Seven years across IBM, Chick-fil-A, LexisNexis and Live Nation.</p>
+<a href="#career" style="display:inline-block;font-size:clamp(20px,3.6vw,30px);font-weight:900;letter-spacing:.2em;color:#ff5a43;text-decoration:none;animation:blink 1.1s steps(1) infinite">▶ PRESS START</a>
+<div style="margin:40px auto 0;display:inline-grid;gap:8px;text-align:left;font-size:14px;letter-spacing:.12em">
+<a href="#career" style="text-decoration:none">&nbsp;&nbsp;CAREER MODE</a>
+<a href="#quests" style="text-decoration:none">&nbsp;&nbsp;QUEST LOG (PROJECTS)</a>
+<a href="#inventory" style="text-decoration:none">&nbsp;&nbsp;INVENTORY (SKILLS)</a>
+<a href="#continue" style="text-decoration:none;color:#f6c25b">▶ PLAYER 2, PRESS START (HIRE ME)</a>
+</div>
+<p style="margin:44px 0 0;font-size:11px;opacity:.5;letter-spacing:.14em">© 2026 DAQUAN MCDANIEL · 1 PLAYER</p>
+</div>
+</div>
+</header>
+
+<style>
+.hud{position:sticky;top:0;z-index:9;background:var(--screen);color:var(--on-screen);border-top:3px solid #f6c25b;border-bottom:3px solid #f6c25b}
+.hud .in{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.1em}
+.hud nav{display:flex;gap:14px;flex-wrap:wrap}
+.hud a{text-decoration:none;opacity:.8}
+.hud a.go{opacity:1;color:#ff5a43;font-weight:900}
+.xp{display:inline-flex;gap:2px;vertical-align:middle;margin-left:6px}
+.xp i{width:9px;height:11px;background:#5fd18c}
+.xp i.off{background:#3a3445}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.sec{padding:72px 0}
+.stage{font-size:12px;letter-spacing:.3em;color:var(--red);margin:0 0 10px;font-weight:900}
+.h2{margin:0 0 14px;font-size:clamp(28px,5.4vw,48px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;font-weight:900}
+.lead{margin:0 0 36px;color:var(--muted);max-width:640px}
+.pix{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line)}
+.dialog{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:20px}
+.face{width:84px;height:84px;background:linear-gradient(135deg,#d93a25,#2f78b3);color:#fff;font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center;border:3px solid var(--line)}
+.dialog b{color:var(--red);letter-spacing:.1em}
+.dialog p{margin:6px 0 0}
+.dialog .more{display:block;text-align:right;margin-top:8px;animation:blink 1s steps(1) infinite;color:var(--red)}
+@media (max-width:520px){.dialog{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+@media (max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats div{padding:14px;text-align:center}
+.stats b{display:block;font-size:24px;color:var(--gold)}
+.stats span{font-size:12px;color:var(--muted)}
+</style>
+<div class="hud"><div class="in">
+<span>P1 DMAC · LVL 07 <span class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></span>
+<nav><label for="rm" style="cursor:pointer;color:#f6c25b">RECRUITER MODE</label><a href="#story">STORY</a><a href="#career">CAREER</a><a href="#quests">QUESTS</a><a href="#inventory">SKILLS</a><a class="go" href="#continue">HIRE ME</a></nav>
+</div></div>
+
+<section id="story" class="sec">
+<div class="wrap">
+<p class="stage">STAGE 1-1 · STORY MODE</p>
+<h2 class="h2">Came up through the work.</h2>
+<div class="pix dialog" style="margin-top:28px">
+<div class="face">DM</div>
+<div>
+<b>DMAC:</b>
+<p>No degree yet and no shortcuts. I started as an apprentice at IBM and earned every level since, from test automation on enterprise teams to running venue tech at Live Nation.</p>
+<p>Show nights taught me what reliability really means: the show starts on time, no matter what. Now I'm building the reliability side of my game: CI/CD, AWS and monitoring.</p>
+<span class="more">▼</span>
+</div>
+</div>
+<div class="stats">
+<div class="pix"><b>7 YRS</b><span>Enterprise tech XP</span></div>
+<div class="pix"><b>4</b><span>Companies cleared</span></div>
+<div class="pix"><b>QA→SRE</b><span>Current class change</span></div>
+<div class="pix"><b>OCT 27</b><span>B.S. AI Infrastructure and Ops, WGU</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.levels{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.levels li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px;align-items:start}
+@media (max-width:560px){.levels li{grid-template-columns:1fr}}
+.levels .w{font-weight:900;color:var(--red);letter-spacing:.14em;font-size:13px}
+.levels .w small{display:block;color:var(--muted);font-weight:400;letter-spacing:.06em;margin-top:2px}
+.levels b{display:block;text-transform:uppercase;letter-spacing:.04em}
+.levels p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.levels .clear{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.18em;color:var(--green);font-weight:900}
+</style>
+<section id="career" class="sec" style="padding-top:24px">
+<div class="wrap">
+<p class="stage">STAGE 1-2 · CAREER MODE</p>
+<h2 class="h2">Levels cleared.</h2>
+<p class="lead">Every world added a new skill. Latest level on top.</p>
+<ol class="levels">
+<li class="pix"><div class="w">WORLD 4<small>Mar 2025 – Apr 2026</small></div><div><b>Venue IT Specialist · Live Nation</b><p>Kept venue networks, point-of-sale, cameras, Microsoft 365 and Teams Rooms running on show nights, plus executive and VIP support.</p><span class="clear">★ LEVEL CLEAR</span></div></li>
+<li class="pix"><div class="w">WORLD 3</div><div><b>QA engineering · LexisNexis</b><p>Test automation and quality work on large-scale products.</p><span class="clear">★ LEVEL CLEAR</span></div></li>
+<li class="pix"><div class="w">WORLD 2</div><div><b>QA engineering · Chick-fil-A</b><p>Enterprise test automation.</p><span class="clear">★ LEVEL CLEAR</span></div></li>
+<li class="pix"><div class="w">WORLD 1<small>Where it started</small></div><div><b>Apprentice → QA automation · IBM</b><p>Worked on API Connect as an apprentice, then automated tests for IBM's procurement and event booking system.</p><span class="clear">★ LEVEL CLEAR</span></div></li>
+</ol>
+</div>
+</section>
+
+<style>
+.sel input{position:absolute;opacity:0;pointer-events:none}
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.roster{grid-template-columns:repeat(2,1fr)}}
+.roster label{cursor:pointer;display:block;background:var(--panel);border:3px solid var(--line);padding:14px 8px;text-align:center}
+.roster label:hover{box-shadow:4px 4px 0 var(--line)}
+.roster .ic{font-size:30px;display:block;line-height:1.2}
+.roster .p{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.roster .nm{display:block;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.card{display:none;margin-top:18px;padding:22px}
+.card .cls{font-size:12px;letter-spacing:.24em;color:var(--red);font-weight:900}
+.card h3{margin:4px 0 6px;font-size:clamp(22px,4vw,32px);text-transform:uppercase;line-height:1.05}
+.card .what{margin:0 0 16px;color:var(--muted)}
+.card .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;font-size:14px}
+.card small{display:block;font-size:11px;letter-spacing:.2em;color:var(--blue);font-weight:900;margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:12px;border:2px solid var(--line);padding:2px 8px}
+.st{font-size:12px;letter-spacing:.14em;font-weight:900}
+#q1:checked~.roster label[for=q1],#q2:checked~.roster label[for=q2],#q3:checked~.roster label[for=q3],#q4:checked~.roster label[for=q4]{background:var(--screen);color:var(--on-screen);border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+#q1:checked~#j1,#q2:checked~#j2,#q3:checked~#j3,#q4:checked~#j4{display:block}
+</style>
+<section id="quests" class="sec sel" style="padding-top:24px">
+<div class="wrap">
+<p class="stage">STAGE 2-1 · QUEST LOG</p>
+<h2 class="h2">Projects that prove it.</h2>
+<p class="lead">Pick a quest to open its case study.</p>
+<input type="radio" name="q" id="q1" checked><input type="radio" name="q" id="q2"><input type="radio" name="q" id="q3"><input type="radio" name="q" id="q4">
+<div class="roster">
+<label for="q1"><span class="ic">🏈</span><span class="p">SRE / DEVOPS</span><span class="nm">Gridiron</span></label>
+<label for="q2"><span class="ic">💳</span><span class="p">QA</span><span class="nm">PayFlow</span></label>
+<label for="q3"><span class="ic">🏀</span><span class="p">FULL STACK</span><span class="nm">HoopTapes</span></label>
+<label for="q4"><span class="ic">🎟️</span><span class="p">MICROSERVICES</span><span class="nm">EventFlow</span></label>
+</div>
+<div class="pix card" id="j1"><div class="cls">MAIN QUEST · <span class="st" style="color:var(--gold)">IN PROGRESS</span></div><h3>Gridiron</h3><p class="what">A live NFL data platform on AWS, built to handle game-day spikes and recover on its own.</p><div class="grid"><div><small>THE BOSS</small>Sports traffic spikes hard at kickoff and drops to nothing midweek.</div><div><small>MY BUILD</small>Infrastructure as code, an automated deploy pipeline, autoscaling, dashboards and alerts.</div><div><small>REWARD</small>Shows I can run a system, not just ship it.</div></div><div class="tags"><span>AWS</span><span>Terraform</span><span>CI/CD</span><span>Monitoring</span></div></div>
+<div class="pix card" id="j2"><div class="cls">MAIN QUEST · <span class="st" style="color:var(--green)">ACTIVE</span></div><h3>PayFlow</h3><p class="what">A Playwright and TypeScript test framework for a payments app, running in CI on every push.</p><div class="grid"><div><small>THE BOSS</small>In payments, one missed bug costs real money, so the tests have to be trusted.</div><div><small>MY BUILD</small>Page objects, UI and API suites, test data setup and an HTML report on every run.</div><div><small>REWARD</small>Framework design, not just test scripts.</div></div><div class="tags"><span>Playwright</span><span>TypeScript</span><span>API testing</span><span>GitHub Actions</span></div></div>
+<div class="pix card" id="j3"><div class="cls">SIDE QUEST · <span class="st" style="color:var(--gold)">IN PROGRESS</span></div><h3>HoopTapes</h3><p class="what">An event-driven NBA highlight platform that gets clips to fans the moment they happen.</p><div class="grid"><div><small>THE BOSS</small>A highlight is worth the most in the first few minutes.</div><div><small>MY BUILD</small>Events trigger processing and alerts by text and email, with a web front end.</div><div><small>REWARD</small>Event-driven design and end-to-end ownership.</div></div><div class="tags"><span>Next.js</span><span>Supabase</span><span>AWS</span><span>Twilio</span><span>SES</span></div></div>
+<div class="pix card" id="j4"><div class="cls">SIDE QUEST · <span class="st" style="color:var(--green)">COMPLETE</span></div><h3>EventFlow</h3><p class="what">Three services that work together, built to show clean service boundaries and how to test across them.</p><div class="grid"><div><small>MY BUILD</small>Three independent services with their own data and tests at each boundary.</div><div><small>REWARD</small>Service design and contract testing.</div></div><div class="tags"><span>Microservices</span><span>Docker</span><span>Contract tests</span></div></div>
+</div>
+</section>
+
+<style>
+.screen{background:var(--screen);color:var(--on-screen);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.screen .stage{color:#f6c25b}
+.screen .lead{color:inherit;opacity:.72}
+.term{border:3px solid #f1ece0;padding:18px;font-size:13.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;margin:0}
+.term .g{color:#5fd18c}.term .d{opacity:.55}.term .y{color:#f6c25b}
+</style>
+<section class="sec screen">
+<div class="wrap">
+<p class="stage">BONUS STAGE · TEST RUN</p>
+<h2 class="h2">Nothing ships until it's green.</h2>
+<p class="lead">A sample PayFlow checkout run. This is how I work every day.</p>
+<pre class="term"><span class="d">$ npx playwright test --project=checkout</span>
+<span class="g">✓</span> card payment succeeds with valid details
+<span class="g">✓</span> declined card shows a clear error
+<span class="g">✓</span> refund API returns 200 and updates balance
+<span class="g">✓</span> double-click on Pay charges only once
+
+<span class="g">4 passed</span> <span class="d">(sample run)</span>
+<span class="y">→ STAGE CLEAR. SAFE TO DEPLOY.</span></pre>
+</div>
+</section>
+
+<style>
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.inv>div{padding:20px}
+.inv h3{margin:0 0 12px;font-size:16px;letter-spacing:.16em;text-transform:uppercase}
+.inv h3 span{color:var(--red)}
+.inv ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.inv li{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pips{display:flex;gap:2px}
+.pips i{width:12px;height:10px;background:var(--gold)}
+.pips i.o{background:var(--line);opacity:.15}
+</style>
+<section id="inventory" class="sec">
+<div class="wrap">
+<p class="stage">STAGE 3-1 · INVENTORY</p>
+<h2 class="h2">What I work with.</h2>
+<p class="lead">Full bars are daily tools. Shorter bars are skills I'm leveling up right now.</p>
+<div class="inv">
+<div class="pix"><h3><span>⚔</span> Quality</h3><ul>
+<li>Playwright<span class="pips"><i></i><i></i><i></i><i></i><i></i></span></li>
+<li>Cypress<span class="pips"><i></i><i></i><i></i><i></i><i class="o"></i></span></li>
+<li>TypeScript<span class="pips"><i></i><i></i><i></i><i></i><i class="o"></i></span></li>
+<li>API testing<span class="pips"><i></i><i></i><i></i><i></i><i></i></span></li>
+<li>Test strategy<span class="pips"><i></i><i></i><i></i><i></i><i></i></span></li>
+</ul></div>
+<div class="pix"><h3><span>🛡</span> Reliability</h3><ul>
+<li>AWS<span class="pips"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span></li>
+<li>Terraform<span class="pips"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span></li>
+<li>GitHub Actions<span class="pips"><i></i><i></i><i></i><i></i><i class="o"></i></span></li>
+<li>Docker<span class="pips"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span></li>
+<li>Monitoring<span class="pips"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span></li>
+</ul></div>
+<div class="pix"><h3><span>🔧</span> Infrastructure</h3><ul>
+<li>Networking<span class="pips"><i></i><i></i><i></i><i></i><i class="o"></i></span></li>
+<li>Microsoft 365<span class="pips"><i></i><i></i><i></i><i></i><i class="o"></i></span></li>
+<li>POS and venue systems<span class="pips"><i></i><i></i><i></i><i></i><i></i></span></li>
+<li>Linux<span class="pips"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<style>
+.cont{text-align:center;padding:84px 16px}
+.cont .big{font-size:clamp(30px,6.4vw,60px);font-weight:900;letter-spacing:.06em;color:#f6c25b;margin:0}
+.cont .blink{font-size:clamp(18px,3vw,26px);font-weight:900;color:#ff5a43;animation:blink 1s steps(1) infinite;margin:10px 0 14px;letter-spacing:.14em}
+.cont p{opacity:.78;max-width:540px;margin:0 auto 28px}
+.cont .btns a{display:inline-block;margin:6px;padding:14px 22px;border:3px solid #f1ece0;text-decoration:none;font-weight:900;letter-spacing:.12em}
+.cont .btns a.y{background:#ff5a43;border-color:#ff5a43;color:#120e1a}
+footer{background:var(--screen);color:var(--on-screen);text-align:center;padding:0 16px 40px;font-size:12px;letter-spacing:.14em}
+footer p{margin:0;opacity:.55}
+</style>
+<section id="continue" class="screen cont">
+<p class="big">PLAYER 2?</p>
+<p class="blink">PRESS START TO JOIN</p>
+<p>Hiring for SRE, DevOps or QA/SDET? Let's build something that doesn't go down.</p>
+<div class="btns">
+<a class="y" href="mailto:developedbydmac@gmail.com?subject=Let%27s%20talk">▶ EMAIL ME</a>
+<a href="https://www.linkedin.com/in/daquanmcdaniel">LINKEDIN</a>
+<a href="https://github.com/developedbydmac">GITHUB</a>
+</div>
+</section>
+<footer><p>THANKS FOR PLAYING · © 2026 DAQUAN MCDANIEL · DEVELOPEDBYDMAC · MADE IN THE 919</p></footer>
+
+<style>
+.plain{--pb:#f7f5f0;--pc:#ffffff;--pi:#14120f;--ps:#5d574d;--pl:#e2dccf;--pg:#a8811f;background:var(--pb);color:var(--pi);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .plain{--pb:#0b0a09;--pc:#161513;--pi:#f3efe7;--ps:#aea697;--pl:#26231f;--pg:#d4af37}}
+:root[data-theme="dark"] .plain{--pb:#0b0a09;--pc:#161513;--pi:#f3efe7;--ps:#aea697;--pl:#26231f;--pg:#d4af37}
+.plain .in{max-width:860px;margin:0 auto;padding:48px 16px 64px}
+.plain h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.03em;line-height:1.05;margin:0}
+.plain .role{color:var(--pg);font-weight:600;margin:8px 0 0}
+.plain .sum{color:var(--ps);margin:14px 0 0;max-width:680px}
+.plain .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.plain .links a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--pl);border-radius:10px;text-decoration:none;font-weight:600;font-size:14.5px;background:var(--pc)}
+.plain .links a.p{background:var(--pi);color:var(--pb);border-color:var(--pi)}
+.plain h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg);margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--pl)}
+.plain .job{margin:0 0 18px}
+.plain .job b{display:block;font-size:17px}
+.plain .job span{font-size:13.5px;color:var(--ps)}
+.plain .job p{margin:4px 0 0;color:var(--ps);font-size:15px}
+.plain .pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.plain .pj div{background:var(--pc);border:1px solid var(--pl);border-radius:12px;padding:16px}
+.plain .pj b{display:block}
+.plain .pj p{margin:4px 0 0;color:var(--ps);font-size:14.5px}
+.plain .pj small{display:block;margin-top:8px;color:var(--ps);font-size:12.5px}
+.plain .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:15px}
+.plain .sk b{display:block;margin-bottom:2px}
+.plain .sk span{color:var(--ps)}
+.plain .ft{margin-top:44px;font-size:13px;color:var(--ps)}
+</style>
+<section class="plain" aria-label="Recruiter mode">
+<div class="in">
+<h1>Daquan McDaniel</h1>
+<p class="role">DevOps / SRE Engineer · QA/SDET background · Raleigh, NC</p>
+<p class="sum">Seven years in enterprise tech across IBM, Chick-fil-A, LexisNexis and Live Nation. I bring a testing mindset to infrastructure: CI/CD, AWS, Terraform and monitoring, with quality gates on every release.</p>
+<div class="links"><a class="p" href="mailto:developedbydmac@gmail.com">Email</a><a href="https://www.linkedin.com/in/daquanmcdaniel">LinkedIn</a><a href="https://github.com/developedbydmac">GitHub</a></div>
+
+<h2>Experience</h2>
+<div class="job"><b>Venue IT Specialist · Live Nation</b><span>Mar 2025 – Apr 2026</span><p>Supported venue networks, point-of-sale, cameras, Microsoft 365 and Teams Rooms on live show nights, plus executive and VIP support.</p></div>
+<div class="job"><b>QA Engineering · LexisNexis</b><p>Test automation and quality work on large-scale products.</p></div>
+<div class="job"><b>QA Engineering · Chick-fil-A</b><p>Enterprise test automation.</p></div>
+<div class="job"><b>Apprentice to QA Automation · IBM</b><p>Worked on API Connect as an apprentice, then automated tests for IBM's procurement and event booking system.</p></div>
+
+<h2>Projects</h2>
+<div class="pj">
+<div><b>Gridiron</b><p>Live NFL data platform on AWS built for game-day traffic spikes.</p><small>AWS · Terraform · CI/CD · Monitoring · In progress</small></div>
+<div><b>PayFlow</b><p>Playwright and TypeScript test framework for a payments app, running in CI on every push.</p><small>Playwright · TypeScript · GitHub Actions · Active</small></div>
+<div><b>HoopTapes</b><p>Event-driven NBA highlight platform with text and email alerts.</p><small>Next.js · Supabase · AWS · In progress</small></div>
+<div><b>EventFlow</b><p>Three microservices with contract tests at each boundary.</p><small>Docker · Microservices · Complete</small></div>
+</div>
+
+<h2>Skills</h2>
+<div class="sk">
+<div><b>Cloud and DevOps</b><span>AWS, Terraform, GitHub Actions, Docker, CloudWatch</span></div>
+<div><b>Quality</b><span>Playwright, Cypress, TypeScript, API testing, test strategy</span></div>
+<div><b>Infrastructure</b><span>Networking, Linux, Microsoft 365, POS and venue systems</span></div>
+</div>
+
+<h2>Education</h2>
+<div class="job"><b>B.S. AI Infrastructure and Operations · WGU</b><span>Expected Oct 2027</span></div>
+
+<p class="ft">© 2026 Daquan McDaniel · DevelopedByDMac</p>
+</div>
+</section>
+</body>
+</html>

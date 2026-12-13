@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+domain_name    = "yourdomain.com"
+hosted_zone_id = "Z0123456789EXAMPLE"
+bucket_name    = "yourdomain-com-site"
+alert_email    = "you@example.com"

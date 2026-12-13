@@ -1,0 +1,97 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Gate - unit and smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r api/requirements-dev.txt && pytest api/tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+
+  deploy:
+    name: Terraform apply and publish site
+    needs: test
+    runs-on: ubuntu-latest
+    environment: prod
+    defaults:
+      run:
+        working-directory: infra/envs/prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Write tfvars
+        run: echo "$TFVARS" > terraform.tfvars
+        env:
+          TFVARS: ${{ secrets.PROD_TFVARS }}
+      - run: terraform init -input=false
+      - run: terraform apply -input=false -auto-approve
+      - name: Read outputs
+        id: tf
+        run: |
+          echo "bucket=$(terraform output -raw bucket_name)" >> "$GITHUB_OUTPUT"
+          echo "dist=$(terraform output -raw distribution_id)" >> "$GITHUB_OUTPUT"
+          echo "url=$(terraform output -raw site_url)" >> "$GITHUB_OUTPUT"
+      - name: Write live score bar data
+        working-directory: site
+        run: |
+          cat > status.json <<JSON
+          {"last_deploy":"$(date -u +%Y-%m-%dT%H:%M:%SZ)","commit":"${GITHUB_SHA::7}","tests":"passed","run":"${GITHUB_RUN_NUMBER}"}
+          JSON
+      - name: Upload site
+        working-directory: site
+        run: aws s3 sync . "s3://${{ steps.tf.outputs.bucket }}" --delete
+      - name: Clear CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id "${{ steps.tf.outputs.dist }}" --paths "/*"
+    outputs:
+      url: ${{ steps.tf.outputs.url }}
+
+  verify:
+    name: Post-deploy smoke tests and Lighthouse
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Smoke test the live site
+        run: npm run test:smoke
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.url }}
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.14.x autorun --collect.url=${{ needs.deploy.outputs.url }} --upload.target=temporary-public-storage
+      - name: Broken link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress ${{ needs.deploy.outputs.url }}

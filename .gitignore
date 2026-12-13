@@ -1,0 +1,14 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl.bak
+crash.log
+node_modules/
+playwright-report/
+test-results/
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store

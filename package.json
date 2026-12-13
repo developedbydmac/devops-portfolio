@@ -1,0 +1,10 @@
+{
+  "name": "devops-portfolio",
+  "private": true,
+  "scripts": {
+    "test:smoke": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

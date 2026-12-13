@@ -1,0 +1,70 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write        # for AWS OIDC
+  pull-requests: write
+
+jobs:
+  terraform:
+    name: Terraform fmt, validate, lint, scan, plan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/envs/prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+      - name: Format check
+        run: terraform fmt -check -recursive ../..
+      - uses: terraform-linters/setup-tflint@v4
+      - name: TFLint
+        run: tflint --init && tflint --recursive --chdir=../..
+      - name: Checkov security scan
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra
+          soft_fail: true     # set to false once the findings are cleaned up
+      - name: Configure AWS (OIDC, no stored keys)
+        if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Init and validate
+        if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+        run: terraform init -input=false && terraform validate
+      - name: Plan
+        if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+        run: terraform plan -input=false -no-color -var-file=<(echo "$TFVARS")
+        env:
+          TFVARS: ${{ secrets.PROD_TFVARS }}
+
+  api-tests:
+    name: Python unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r api/requirements-dev.txt
+      - run: pytest api/tests -q
+
+  smoke-local:
+    name: Playwright smoke tests (local file)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
