@@ -33,6 +33,8 @@ jobs:
   deploy:
     name: Terraform apply and publish site
     needs: test
+    # Skips until AWS is set up (Dec 28), so the first runs stay green.
+    if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
     runs-on: ubuntu-latest
     environment: prod
     defaults:
