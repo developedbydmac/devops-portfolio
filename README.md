@@ -30,7 +30,7 @@ The arcade look gets you in the door. **Recruiter mode** gives you the plain res
 | `api/` | Visitor counter code and its unit tests |
 | `tests/smoke/` | Playwright tests for both modes |
 | `.github/workflows/` | PR checks and the deploy pipeline |
-| `docs/` | Runbook |
+| `docs/` | Runbook and my explain-it checks |
 
 ## Quality gates
 
@@ -42,15 +42,21 @@ Nothing ships unless these pass:
 
 ## Build plan (Dec 21 to Jan 3)
 
-- [ ] **Mon Dec 21:** buy domain, MFA and budget alarm on AWS, Route 53 hosted zone
-- [ ] **Tue Dec 22:** run `infra/bootstrap`, fill in `backend.tf`
-- [ ] **Thu Dec 24:** `terraform apply` in `infra/envs/prod`, site live over HTTPS
-- [ ] **Mon Dec 28:** add repo variable `AWS_DEPLOY_ROLE_ARN` and secret `PROD_TFVARS`, first green pipeline, tighten the deploy role
-- [ ] **Tue Dec 29:** turn on the `api` module, add the visitor counter to the page
-- [ ] **Thu Dec 31:** all tests gating, Lighthouse scores recorded
-- [ ] **Fri Jan 1:** alarms and alerts confirmed, live score bar reads `status.json`
-- [ ] **Sat Jan 2:** finish README, diagram, runbook, cost breakdown
-- [ ] **Sun Jan 3:** blog post and LinkedIn post, link on resume
+Each day is done only when I pass its [explain-it check](docs/explain-it.md): rewrite that day's files in my own words, then answer its questions from memory.
+
+- [ ] **Mon Dec 21:** buy domain, MFA and budget alarm on AWS, Route 53 hosted zone · explain-it check
+- [ ] **Tue Dec 22:** run `infra/bootstrap`, fill in `backend.tf` · explain-it check
+- [ ] **Thu Dec 24:** `terraform apply` in `infra/envs/prod`, site live over HTTPS · explain-it check
+- [ ] **Mon Dec 28:** add repo variable `AWS_DEPLOY_ROLE_ARN` and secret `PROD_TFVARS`, first green deploy, tighten the deploy role · explain-it check
+- [ ] **Tue Dec 29:** turn on the `api` module, add the visitor counter to the page · explain-it check
+- [ ] **Thu Dec 31:** all tests gating, Lighthouse scores recorded · explain-it check
+- [ ] **Fri Jan 1:** alarms and alerts confirmed, live score bar reads `status.json` · explain-it check
+- [ ] **Sat Jan 2:** finish README, diagram, runbook, cost breakdown · explain-it check
+- [ ] **Sun Jan 3:** blog post and LinkedIn post, link on resume · explain-it check
+
+## How I used AI
+
+AI drafted the starter scaffolding. I made the design decisions, rewrote each piece, and passed an [explain-it check](docs/explain-it.md) on every part before calling it done.
 
 ## First-time setup
 
