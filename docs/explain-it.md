@@ -14,7 +14,7 @@ If I can't answer a question, that part isn't done yet.
 
 ---
 
-## Mon Dec 21 · Domain and AWS account
+## Sun Feb 141 · Domain and AWS account
 Files: none yet (AWS console, Route 53)
 - Why turn on MFA for the root user, and why not use root day to day?
 - What is a hosted zone, and what are NS records for?
@@ -24,7 +24,7 @@ My answers:
 
 ---
 
-## Tue Dec 22 · Terraform state and keyless sign-in
+## Tue Feb 2 · Terraform state and keyless sign-in
 Files: `infra/bootstrap/main.tf`, `infra/envs/prod/backend.tf`
 - What is Terraform state, and what goes wrong if two people apply at once?
 - What does `use_lockfile = true` do?
@@ -35,7 +35,7 @@ My answers:
 
 ---
 
-## Thu Dec 24 · Site live on my domain
+## Thu Feb 4 · Site live on my domain
 Files: `infra/modules/static-site/*`, `infra/envs/prod/main.tf`
 - Draw the request path from a browser to my page.
 - Why is the S3 bucket private, and how does CloudFront still read it (OAC)?
@@ -46,7 +46,7 @@ My answers:
 
 ---
 
-## Mon Dec 28 · Pipeline
+## Mon Feb 8 · Pipeline
 Files: `.github/workflows/pr-checks.yml`, `.github/workflows/deploy.yml`
 - What runs on a pull request vs. a merge to main, and why the split?
 - What stops a broken change from reaching production?
@@ -57,7 +57,7 @@ My answers:
 
 ---
 
-## Tue Dec 29 · Visitor counter API
+## Tue Feb 9 · Visitor counter API
 Files: `infra/modules/visitor-api/main.tf`, `api/visitor_counter/handler.py`
 - Trace one visit from the page to DynamoDB and back.
 - Why is `ADD visits :one` safe when two people visit at the same moment?
@@ -68,7 +68,7 @@ My answers:
 
 ---
 
-## Thu Dec 31 · Tests as gates
+## Thu Feb 11 · Tests as gates
 Files: `api/tests/test_handler.py`, `tests/smoke/site.spec.ts`, `playwright.config.ts`
 - Why fake the table in unit tests instead of calling real DynamoDB?
 - What does each smoke test prove about the live site?
@@ -79,7 +79,7 @@ My answers:
 
 ---
 
-## Fri Jan 1 · Monitoring and live score bar
+## Fri Feb 12 · Monitoring and live score bar
 Files: monitoring block in `infra/envs/prod/main.tf`, `status.json` step in `deploy.yml`
 - How does the health check decide the site is down?
 - What happens, step by step, when the alarm fires?
@@ -89,7 +89,7 @@ My answers:
 
 ---
 
-## Sat Jan 2 · Proof
+## Sat Feb 13 · Proof
 Files: `README.md`, `docs/runbook.md`
 - Give the two-minute architecture walkthrough without notes. Record it once.
 - What does this cost per month, and which part would grow first with traffic?
@@ -99,7 +99,7 @@ My answers:
 
 ---
 
-## Sun Jan 3 · Launch
+## Sun Feb 14 · Launch
 - Explain how I used AI on this project in two sentences, honestly.
 - What was the hardest bug or decision, and how did I solve it?
 

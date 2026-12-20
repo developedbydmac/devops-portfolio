@@ -40,19 +40,19 @@ Nothing ships unless these pass:
 - Playwright smoke tests before and after deploy
 - Lighthouse and broken-link checks on the live site
 
-## Build plan (Dec 21 to Jan 3)
+## Build plan (Jan 31 to Feb 14, 2027)
 
 Each day is done only when I pass its [explain-it check](docs/explain-it.md): rewrite that day's files in my own words, then answer its questions from memory.
 
-- [ ] **Mon Dec 21:** buy domain, MFA and budget alarm on AWS, Route 53 hosted zone · explain-it check
-- [ ] **Tue Dec 22:** run `infra/bootstrap`, fill in `backend.tf` · explain-it check
-- [ ] **Thu Dec 24:** `terraform apply` in `infra/envs/prod`, site live over HTTPS · explain-it check
-- [ ] **Mon Dec 28:** add repo variable `AWS_DEPLOY_ROLE_ARN` and secret `PROD_TFVARS`, first green deploy, tighten the deploy role · explain-it check
-- [ ] **Tue Dec 29:** turn on the `api` module, add the visitor counter to the page · explain-it check
-- [ ] **Thu Dec 31:** all tests gating, Lighthouse scores recorded · explain-it check
-- [ ] **Fri Jan 1:** alarms and alerts confirmed, live score bar reads `status.json` · explain-it check
-- [ ] **Sat Jan 2:** finish README, diagram, runbook, cost breakdown · explain-it check
-- [ ] **Sun Jan 3:** blog post and LinkedIn post, link on resume · explain-it check
+- [ ] **Sun Feb 141:** buy domain, MFA and budget alarm on AWS, Route 53 hosted zone · explain-it check
+- [ ] **Tue Feb 2:** run `infra/bootstrap`, fill in `backend.tf` · explain-it check
+- [ ] **Thu Feb 4:** `terraform apply` in `infra/envs/prod`, site live over HTTPS · explain-it check
+- [ ] **Mon Feb 8:** add repo variable `AWS_DEPLOY_ROLE_ARN` and secret `PROD_TFVARS`, first green deploy, tighten the deploy role · explain-it check
+- [ ] **Tue Feb 9:** turn on the `api` module, add the visitor counter to the page · explain-it check
+- [ ] **Thu Feb 11:** all tests gating, Lighthouse scores recorded · explain-it check
+- [ ] **Fri Feb 12:** alarms and alerts confirmed, live score bar reads `status.json` · explain-it check
+- [ ] **Sat Feb 13:** finish README, diagram, runbook, cost breakdown, project cards for PayFlow, the AI infra lab and HoopTapes · explain-it check
+- [ ] **Sun Feb 14:** blog post and LinkedIn post, link on resume · explain-it check
 
 ## How I used AI
 
