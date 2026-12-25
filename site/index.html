@@ -101,7 +101,7 @@ a{color:inherit}
 <div class="pix"><b>7 YRS</b><span>Enterprise tech XP</span></div>
 <div class="pix"><b>4</b><span>Companies cleared</span></div>
 <div class="pix"><b>QA→SRE</b><span>Current class change</span></div>
-<div class="pix"><b>OCT 27</b><span>B.S. AI Infrastructure and Ops, WGU</span></div>
+<div class="pix"><b>FEB 28</b><span>B.S. AI Infrastructure and Ops, WGU</span></div>
 </div>
 </div>
 </section>
@@ -158,14 +158,14 @@ a{color:inherit}
 <p class="lead">Pick a quest to open its case study.</p>
 <input type="radio" name="q" id="q1" checked><input type="radio" name="q" id="q2"><input type="radio" name="q" id="q3"><input type="radio" name="q" id="q4">
 <div class="roster">
-<label for="q1"><span class="ic">🏈</span><span class="p">SRE / DEVOPS</span><span class="nm">Gridiron</span></label>
+<label for="q1"><span class="ic">🛠️</span><span class="p">AI INFRA / SRE</span><span class="nm">AI Infra Ops Lab</span></label>
 <label for="q2"><span class="ic">💳</span><span class="p">QA</span><span class="nm">PayFlow</span></label>
-<label for="q3"><span class="ic">🏀</span><span class="p">FULL STACK</span><span class="nm">HoopTapes</span></label>
+<label for="q3"><span class="ic">🏀</span><span class="p">AWS PRACTICE</span><span class="nm">HoopTapes</span></label>
 <label for="q4"><span class="ic">🎟️</span><span class="p">MICROSERVICES</span><span class="nm">EventFlow</span></label>
 </div>
-<div class="pix card" id="j1"><div class="cls">MAIN QUEST · <span class="st" style="color:var(--gold)">IN PROGRESS</span></div><h3>Gridiron</h3><p class="what">A live NFL data platform on AWS, built to handle game-day spikes and recover on its own.</p><div class="grid"><div><small>THE BOSS</small>Sports traffic spikes hard at kickoff and drops to nothing midweek.</div><div><small>MY BUILD</small>Infrastructure as code, an automated deploy pipeline, autoscaling, dashboards and alerts.</div><div><small>REWARD</small>Shows I can run a system, not just ship it.</div></div><div class="tags"><span>AWS</span><span>Terraform</span><span>CI/CD</span><span>Monitoring</span></div></div>
+<div class="pix card" id="j1"><div class="cls">MAIN QUEST · <span class="st" style="color:var(--green)">ACTIVE</span></div><h3>AI Infra Ops Lab</h3><p class="what">An LLM serving stack on Kubernetes with a CI gate on model quality and a read-only assistant that triages venue IT incidents. Private repo, walkthrough on request.</p><div class="grid"><div><small>THE BOSS</small>When something breaks mid-event, someone has to find the cause fast without making it worse.</div><div><small>MY BUILD</small>Kubernetes with Helm and Terraform, Prometheus and Grafana, a GitHub Actions eval gate, a triage agent locked to read-only access, and runbooks with break-and-fix drills.</div><div><small>REWARD</small>Shows I can run and debug AI infrastructure, not just deploy it.</div></div><div class="tags"><span>Kubernetes</span><span>Terraform</span><span>Prometheus</span><span>GitHub Actions</span><span>Python</span></div></div>
 <div class="pix card" id="j2"><div class="cls">MAIN QUEST · <span class="st" style="color:var(--green)">ACTIVE</span></div><h3>PayFlow</h3><p class="what">A Playwright and TypeScript test framework for a payments app, running in CI on every push.</p><div class="grid"><div><small>THE BOSS</small>In payments, one missed bug costs real money, so the tests have to be trusted.</div><div><small>MY BUILD</small>Page objects, UI and API suites, test data setup and an HTML report on every run.</div><div><small>REWARD</small>Framework design, not just test scripts.</div></div><div class="tags"><span>Playwright</span><span>TypeScript</span><span>API testing</span><span>GitHub Actions</span></div></div>
-<div class="pix card" id="j3"><div class="cls">SIDE QUEST · <span class="st" style="color:var(--gold)">IN PROGRESS</span></div><h3>HoopTapes</h3><p class="what">An event-driven NBA highlight platform that gets clips to fans the moment they happen.</p><div class="grid"><div><small>THE BOSS</small>A highlight is worth the most in the first few minutes.</div><div><small>MY BUILD</small>Events trigger processing and alerts by text and email, with a web front end.</div><div><small>REWARD</small>Event-driven design and end-to-end ownership.</div></div><div class="tags"><span>Next.js</span><span>Supabase</span><span>AWS</span><span>Twilio</span><span>SES</span></div></div>
+<div class="pix card" id="j3"><div class="cls">SIDE QUEST · <span class="st" style="color:var(--gold)">PLANNED</span></div><h3>HoopTapes</h3><p class="what">A smaller AWS practice project: NBA scores and close-game alerts on infrastructure I build and tear down with Terraform.</p><div class="grid"><div><small>THE BOSS</small>Game nights spike, and quiet days should cost close to nothing.</div><div><small>MY BUILD</small>A Python score poller on AWS, set up with Terraform, with a budget alarm and nightly teardown.</div><div><small>REWARD</small>Hands-on AWS practice with cost control built in.</div></div><div class="tags"><span>AWS</span><span>Terraform</span><span>Python</span></div></div>
 <div class="pix card" id="j4"><div class="cls">SIDE QUEST · <span class="st" style="color:var(--green)">COMPLETE</span></div><h3>EventFlow</h3><p class="what">Three services that work together, built to show clean service boundaries and how to test across them.</p><div class="grid"><div><small>MY BUILD</small>Three independent services with their own data and tests at each boundary.</div><div><small>REWARD</small>Service design and contract testing.</div></div><div class="tags"><span>Microservices</span><span>Docker</span><span>Contract tests</span></div></div>
 </div>
 </section>
@@ -181,14 +181,15 @@ a{color:inherit}
 <div class="wrap">
 <p class="stage">BONUS STAGE · TEST RUN</p>
 <h2 class="h2">Nothing ships until it's green.</h2>
-<p class="lead">A sample PayFlow checkout run. This is how I work every day.</p>
-<pre class="term"><span class="d">$ npx playwright test --project=checkout</span>
-<span class="g">✓</span> card payment succeeds with valid details
-<span class="g">✓</span> declined card shows a clear error
-<span class="g">✓</span> refund API returns 200 and updates balance
-<span class="g">✓</span> double-click on Pay charges only once
+<p class="lead">PayFlow's full suite, as it runs in CI. <a href="https://github.com/developedbydmac/payflow/actions" style="color:#f6c25b">See the real runs on GitHub</a>.</p>
+<pre class="term"><span class="d">$ npx playwright test</span>
+<span class="d">Running 48 tests across 4 shards</span>
+<span class="g">✓</span> 6 unit tests
+<span class="g">✓</span> 32 API tests
+<span class="g">✓</span> 7 database tests
+<span class="g">✓</span> 3 UI tests
 
-<span class="g">4 passed</span> <span class="d">(sample run)</span>
+<span class="g">48 passed</span> <span class="d">(about 1.5 min in CI)</span>
 <span class="y">→ STAGE CLEAR. SAFE TO DEPLOY.</span></pre>
 </div>
 </section>
@@ -297,9 +298,9 @@ footer p{margin:0;opacity:.55}
 
 <h2>Projects</h2>
 <div class="pj">
-<div><b>Gridiron</b><p>Live NFL data platform on AWS built for game-day traffic spikes.</p><small>AWS · Terraform · CI/CD · Monitoring · In progress</small></div>
+<div><b>AI Infra Ops Lab</b><p>LLM serving on Kubernetes with a CI eval gate and a read-only incident triage assistant. Private repo, walkthrough on request.</p><small>Kubernetes · Terraform · Prometheus · GitHub Actions · Python · Active</small></div>
 <div><b>PayFlow</b><p>Playwright and TypeScript test framework for a payments app, running in CI on every push.</p><small>Playwright · TypeScript · GitHub Actions · Active</small></div>
-<div><b>HoopTapes</b><p>Event-driven NBA highlight platform with text and email alerts.</p><small>Next.js · Supabase · AWS · In progress</small></div>
+<div><b>HoopTapes</b><p>Smaller AWS practice project: NBA scores and close-game alerts, built with Terraform.</p><small>AWS · Terraform · Python · Planned</small></div>
 <div><b>EventFlow</b><p>Three microservices with contract tests at each boundary.</p><small>Docker · Microservices · Complete</small></div>
 </div>
 
@@ -311,7 +312,7 @@ footer p{margin:0;opacity:.55}
 </div>
 
 <h2>Education</h2>
-<div class="job"><b>B.S. AI Infrastructure and Operations · WGU</b><span>Expected Oct 2027</span></div>
+<div class="job"><b>B.S. AI Infrastructure and Operations · WGU</b><span>Expected Feb 2028</span></div>
 
 <p class="ft">© 2026 Daquan McDaniel · DevelopedByDMac</p>
 </div>

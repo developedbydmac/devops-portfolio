@@ -24,7 +24,7 @@ test('recruiter mode switches to the plain resume and back', async ({ page }) =>
 });
 
 test('every quest opens its case study', async ({ page }) => {
-  for (const name of ['Gridiron', 'PayFlow', 'HoopTapes', 'EventFlow']) {
+  for (const name of ['AI Infra Ops Lab', 'PayFlow', 'HoopTapes', 'EventFlow']) {
     await page.locator('.roster label', { hasText: name }).click();
     await expect(page.locator('.card:visible h3')).toHaveText(name);
   }
